@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>GameyFi | Free Games</title>
+<meta name="description" content="GameyFi is a free collection of browser games: Ludo, Bead 16, Tic Tac Toe, Carrom and 8-Ball Pool. Play on your phone, tablet or computer.">
+<meta name="theme-color" content="#0a0f0c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GameyFi">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://gameyfi.vercel.app/">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.json">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GameyFi">
+<meta property="og:title" content="GameyFi | Free Browser Board Games and Table Sports">
+<meta property="og:description" content="Play Ludo, Bead 16, Tic Tac Toe, Carrom and 8-Ball Pool free in your browser.">
+<meta property="og:url" content="https://gameyfi.vercel.app/">
+<meta property="og:image" content="https://gameyfi.vercel.app/icons/icon-512.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GameyFi | Free Browser Board Games and Table Sports">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Russo+One&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0f0c;--s1:#121a16;--s2:#19241e;--line:#26332b;--g:#1de56b;--gd:#0f9c47;--y:#ffc533;--yd:#8a6a14;--t:#f4f7f5;--sub:#97a39c;--dim:#5d6a62;--err:#ff5252;--h:'Russo One','Arial Black',system-ui,sans-serif;--b:'Inter',system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{background:var(--bg);color:var(--t);font-family:var(--b);-webkit-font-smoothing:antialiased}
+body{min-height:100dvh;overflow-x:hidden;user-select:none;padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+input{user-select:text}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--g);outline-offset:2px;border-radius:10px}
+h1,h2,h3,.brand{font-family:var(--h);font-weight:400;text-transform:uppercase;letter-spacing:.02em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#pb-wrap{position:fixed;top:0;left:0;width:100%;height:3px;z-index:999}
+#pb{height:100%;width:0;background:linear-gradient(90deg,var(--g),var(--y));transition:width .4s}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:16px;background:var(--g);color:#06210f;font:700 .95rem var(--b);text-transform:uppercase;box-shadow:0 5px 0 var(--gd);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--gd)}
+.btn.alt{background:var(--s2);color:var(--t);border:2px solid var(--line);box-shadow:0 4px 0 #000;text-transform:none}
+.btn.alt:active{box-shadow:0 0 0 #000}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(10,15,12,.93);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
+.bar{max-width:960px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.logo{width:48px;height:48px;border-radius:14px;border:2px solid var(--g);box-shadow:0 3px 0 var(--gd);object-fit:cover;background:var(--s1)}
+.brand{flex:1;font-size:1.6rem}.brand i{font-style:normal;color:var(--g)}
+.pill{display:flex;align-items:center;gap:8px;padding:5px 14px 5px 10px;border:2px solid var(--y);border-radius:999px;background:var(--s1);font-weight:700}
+.coin{width:24px;height:24px;border-radius:50%;background:var(--y);display:grid;place-items:center;color:#2b1f00}
+.coin .i{width:14px;height:14px}
+.plus{width:34px;height:34px;margin:-1px -9px -1px 2px;border-radius:50%;background:var(--g);color:#06210f;display:grid;place-items:center;box-shadow:0 3px 0 var(--gd)}
+#net{background:var(--err);color:#fff;text-align:center;font:700 .8rem var(--b);padding:6px}
+
+/* layout */
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+.search{position:relative;margin:18px 0 4px}
+.search input{width:100%;height:56px;border-radius:20px;border:2px solid var(--line);background:var(--s1);padding:0 52px;color:var(--t);font:500 1rem var(--b);outline:0;transition:border-color .15s}
+.search input:focus{border-color:var(--g)}
+.search>.i{position:absolute;left:18px;top:17px;width:22px;height:22px;color:var(--g);pointer-events:none}
+.search button{position:absolute;right:8px;top:8px;width:40px;height:40px;display:none;place-items:center;color:var(--sub)}
+.search button.vis{display:grid}
+.title{font-size:1.9rem;margin-top:22px}
+.lead{color:var(--sub);margin-top:4px}
+.sh{display:flex;align-items:center;justify-content:space-between;margin:28px 0 12px}
+.sh h2{font-size:1.15rem}.sh.y h2,.sh.y button{color:var(--y)}
+.sh button{font-weight:700;font-size:.85rem}
+.dots{display:flex;gap:6px}.dots span{width:10px;height:10px;border-radius:9px;background:var(--line);transition:width .2s,background .2s}.dots .on{width:34px;background:var(--g)}
+
+/* rails, featured card, quick tiles */
+.rail{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 8px;margin:0 -2px}
+.rail::-webkit-scrollbar{display:none}
+.rail.snap{scroll-snap-type:x mandatory}
+.feat{flex:0 0 min(100%,560px);scroll-snap-align:start;display:flex;gap:14px;align-items:center;justify-content:space-between;padding:18px;border:3px solid var(--g);border-radius:28px;background:#0f2a1c;box-shadow:0 5px 0 var(--gd);cursor:pointer}
+.fi{display:flex;flex-direction:column;gap:12px;align-items:flex-start;min-width:0}
+.fi h3{font-size:1.5rem;line-height:1.1;overflow-wrap:anywhere}
+.fi p{color:var(--sub);font-size:.85rem;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tag{background:var(--y);color:#2b1f00;font:700 .75rem var(--b);letter-spacing:.06em;padding:6px 14px;border-radius:10px;box-shadow:0 3px 0 var(--yd)}
+.feat .art{flex:0 0 120px;border:3px solid #fff}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.qt{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:18px 16px;border:3px solid var(--g);border-radius:24px;background:#0f2a1c;box-shadow:0 5px 0 var(--gd);text-align:left;color:var(--g)}
+.qt.y{border-color:var(--y);background:#2e2208;box-shadow:0 5px 0 var(--yd);color:var(--y)}
+.qt .i{width:30px;height:30px}.qt b{color:var(--t);font-size:1.1rem;margin-top:4px}.qt span{font-size:.85rem}
+.qt:active{transform:translateY(3px)}
+
+/* game tiles */
+.art{position:relative;overflow:hidden;aspect-ratio:1;border-radius:22px;background:var(--s2)}
+.art svg,.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.art img{opacity:0;transition:opacity .25s}.art img.ok{opacity:1}
+.tile{flex:0 0 120px;display:flex;flex-direction:column;gap:8px;text-align:left;min-width:0}
+.tile .art{border:3px solid var(--y);border-radius:24px;box-shadow:0 4px 0 var(--yd);transition:transform .1s}
+.tile:active .art{transform:translateY(3px)}
+.tile b{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.95rem}
+.tile span{font-size:.8rem;font-weight:600;color:var(--g)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 12px;margin-top:14px}
+.grid .tile{flex:none}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-top:14px;padding:0 2px 6px}
+.chip{flex:none;padding:10px 16px;border-radius:14px;border:2px solid var(--line);background:var(--s1);font-weight:700;font-size:.85rem;color:var(--sub)}
+.chip.on{background:var(--g);border-color:var(--g);color:#06210f;box-shadow:0 3px 0 var(--gd)}
+.empty{text-align:center;padding:56px 0;color:var(--sub);font-weight:600;line-height:1.6}
+.empty .btn{margin-top:16px}
+.sk{aspect-ratio:1;border-radius:24px;background:var(--s1);animation:pulse 1.1s infinite alternate}
+@keyframes pulse{to{opacity:.35}}
+#devwarn{margin-top:16px;padding:12px 16px;border-radius:14px;background:#2e2208;border:2px solid var(--yd);color:var(--y);font-size:.82rem;line-height:1.5}
+#devwarn ul{margin:6px 0 0 18px}
+
+/* bottom nav */
+nav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,600px);z-index:60;display:flex;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(10,15,12,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+@media(min-width:700px){nav{border:1px solid var(--line);border-radius:24px 24px 0 0}.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.tile{flex-basis:150px}}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.75rem;font-weight:600;color:var(--sub)}
+.ic{width:64px;height:42px;border-radius:16px;display:grid;place-items:center;transition:background .12s}
+.ic .i{width:24px;height:24px}
+nav .on{color:var(--y)}nav .on .ic{background:var(--y);color:#2b1f00;box-shadow:0 4px 0 var(--yd)}
+
+/* toast, dialog, boot, maintenance */
+#toast{position:fixed;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:200;display:none;align-items:center;gap:8px;padding:12px 20px;border-radius:16px;background:var(--s2);border:2px solid var(--g);font-weight:600;font-size:.88rem;white-space:nowrap;pointer-events:none;box-shadow:0 4px 0 var(--gd)}
+#toast.show{display:flex}#toast.err{border-color:var(--err);box-shadow:0 4px 0 #7a1f1f}
+dialog{width:min(90vw,380px);margin:auto;background:var(--s1);color:var(--t);border:2px solid var(--line);border-radius:28px;padding:24px;text-align:center}
+dialog::backdrop{background:rgba(0,0,0,.75);backdrop-filter:blur(8px)}
+dialog h2{font-size:1.4rem}
+dialog ol{text-align:left;color:var(--sub);line-height:1.7;margin:14px 0 20px 22px}
+dialog .btn{width:100%;margin-top:14px}
+#boot{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:var(--bg);transition:opacity .4s,visibility .4s}
+#boot.out{opacity:0;visibility:hidden}
+.bc{display:flex;flex-direction:column;align-items:center;gap:14px}.bc .logo{width:72px;height:72px;border-radius:20px}
+#maint{min-height:100dvh;display:grid;place-items:center;padding:20px}
+.mc{background:var(--s1);border:2px solid var(--line);border-radius:28px;padding:28px 22px;max-width:420px;width:100%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px}
+.mc .logo{width:72px;height:72px;border-radius:20px}
+.mc h1{font-size:1.5rem}.mc p{color:var(--sub);line-height:1.5}
+#cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}
+#cd div{background:var(--s2);border:2px solid var(--line);border-radius:16px;padding:10px 4px}
+#cd b{display:block;font:1.3rem var(--h);color:var(--y)}#cd span{font-size:.65rem;color:var(--dim);text-transform:uppercase;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="pb-wrap"><div id="pb"></div></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-pad" viewBox="0 0 24 24"><path d="M6 12h4M8 10v4M15 13h.01M18 11h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-3.9 3.2l-1.6 7.6A2.5 2.5 0 0 0 3.6 19c.7 0 1.3-.4 1.7-1l1.2-2h11l1.2 2c.4.6 1 1 1.7 1a2.5 2.5 0 0 0 2.4-3.2l-1.6-7.6A4 4 0 0 0 17.3 5z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor"/></symbol>
+  <symbol id="i-dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01"/></symbol>
+</svg>
+
+<div id="toast" role="status"><span id="tt"></span></div>
+
+<div id="boot" role="status">
+  <div class="bc"><img class="logo" src="favicon.png" alt=""><h1 class="brand">Gamey<i>Fi</i></h1></div>
+</div>
+
+<noscript><div class="wrap empty"><h2>JavaScript is required</h2><p>Enable JavaScript to list and open games.</p></div></noscript>
+
+<section id="maint" hidden>
+  <div class="mc">
+    <img class="logo" src="icons/icon-192.png" alt="">
+    <h1>Under maintenance</h1>
+    <p id="maintMsg">GameyFi is undergoing scheduled maintenance. Please check back soon.</p>
+    <div id="cd" role="timer" aria-label="Maintenance countdown" hidden>
+      <div><b id="cdD">0</b><span>days</span></div><div><b id="cdH">00</b><span>hours</span></div>
+      <div><b id="cdM">00</b><span>mins</span></div><div><b id="cdS">00</b><span>secs</span></div>
+    </div>
+    <button class="btn" id="recheck" type="button">Check again</button>
+  </div>
+</section>
+
+<div id="app" hidden>
+  <header>
+    <div class="bar">
+      <img class="logo" src="favicon.png" alt="">
+      <a class="brand" href="./" aria-label="GameyFi home">Gamey<i>Fi</i></a>
+      <div class="pill" title="Games available">
+        <span class="coin"><svg class="i"><use href="#i-pad"/></svg></span><span id="cnt">0</span>
+        <button class="plus" id="inst" type="button" aria-label="Install app" hidden><svg class="i"><use href="#i-dl"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <div id="net" hidden role="status">You're offline. Some games may still work from cache.</div>
+
+  <main class="wrap">
+    <form class="search" id="sform" role="search">
+      <svg class="i"><use href="#i-search"/></svg>
+      <input id="q" type="search" placeholder="Search games…" spellcheck="false" autocomplete="off" enterkeyhint="search" maxlength="80" aria-label="Search games">
+      <button id="clr" type="button" aria-label="Clear search"><svg class="i"><use href="#i-x"/></svg></button>
+    </form>
+    <p class="sr" id="live" role="status" aria-live="polite"></p>
+    <div id="devwarn" hidden></div>
+    <div id="content" aria-busy="true"></div>
+  </main>
+
+  <nav aria-label="Main">
+    <button type="button" data-v="home"><span class="ic"><svg class="i"><use href="#i-home"/></svg></span>Home</button>
+    <button type="button" data-v="games"><span class="ic"><svg class="i"><use href="#i-pad"/></svg></span>Games</button>
+    <button type="button" data-v="search"><span class="ic"><svg class="i"><use href="#i-search"/></svg></span>Search</button>
+  </nav>
+</div>
+
+<dialog id="iosDlg">
+  <h2>Install GameyFi</h2>
+  <ol><li>Tap the <strong>Share</strong> button in Safari.</li><li>Choose <strong>Add to Home Screen</strong>.</li><li>Tap <strong>Add</strong>.</li></ol>
+  <button class="btn" id="iosOk" type="button">Got it</button>
+  <button class="btn alt" id="iosNo" type="button">Not now</button>
+</dialog>
+
+<script>
+(function(){
+'use strict';
+var LABELS={1:'Board Games',2:'Strategy',3:'Table Sports'},TIMEOUT=8000;
+var DEV=['localhost','127.0.0.1','[::1]'].indexOf(location.hostname)>-1||/[?&]dev=1/.test(location.search);
+var FOLDER_RE=/^[a-z0-9][a-z0-9_-]*(\/[a-z0-9][a-z0-9_-]*)*$/i;
+var HUES=['#1de56b','#ffc533','#4cc9ff','#ff9340','#ff6bb5','#b88cff'];
+var $=function(id){return document.getElementById(id)};
+var st={games:[],labels:{},q:'',view:'home',cat:'all'},warnings=[],cdTimer,toastTimer,deferred=null;
+function warn(m){warnings.push(m);console.warn('[GameyFi] '+m)}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function icon(id,cls){var s=document.createElementNS('http://www.w3.org/2000/svg','svg'),u=document.createElementNS('http://www.w3.org/2000/svg','use');s.setAttribute('class','i'+(cls?' '+cls:''));u.setAttribute('href','#'+id);s.appendChild(u);return s}
+
+/* progress + toast */
+function progress(p){var b=$('pb');b.style.width=p+'%';if(p>=100)setTimeout(function(){b.style.width='0%'},500)}
+function toast(m,err){var t=$('toast');clearTimeout(toastTimer);$('tt').textContent=m;t.className='show'+(err?' err':'');toastTimer=setTimeout(function(){t.className=''},3200)}
+
+/* network */
+async function getJSON(url){
+  var c=new AbortController(),t=setTimeout(function(){c.abort()},TIMEOUT);
+  try{
+    var r=await fetch(url+'?_t='+Date.now(),{cache:'no-cache',signal:c.signal});
+    if(!r.ok)return{error:r.status===404?'missing':'http'};
+    try{return{data:await r.json()}}catch(e){return{error:'invalid'}}
+  }catch(e){return{error:'network'}}finally{clearTimeout(t)}
+}
+
+/* games.json validation */
+function validateGames(raw){
+  var out=[],list=raw&&Array.isArray(raw.games)?raw.games:null;
+  if(!list){warn('games.json must contain a "games" array.');return[]}
+  list.forEach(function(g,i){
+    var tag='games['+i+']'+(g&&g.name?' ("'+g.name+'")':'');
+    if(!g||typeof g!=='object'){warn(tag+': not an object, skipped.');return}
+    var vis=typeof g.visibility==='string'?g.visibility.trim().toLowerCase():'';
+    if(vis!=='public'&&vis!=='private'){warn(tag+': visibility must be "public" or "private". Hidden by default.');return}
+    if(vis==='private')return;
+    var name=typeof g.name==='string'?g.name.trim():'';
+    if(!name){warn(tag+': missing name, skipped.');return}
+    var folder=typeof g.folder==='string'?g.folder.trim().replace(/\/+$/,''):'';
+    if(!FOLDER_RE.test(folder)){warn(tag+': invalid folder "'+g.folder+'", skipped.');return}
+    var cat=g.category;
+    if(cat===null||cat===undefined||cat==='')cat=0;else if(!isNaN(Number(cat)))cat=Number(cat);else cat=String(cat).trim();
+    var order=Number(g.order);if(g.order===null||g.order===''||!isFinite(order))order=Infinity;
+    var image='';
+    if(typeof g.image==='string'&&g.image.trim()){try{image=new URL(g.image.trim(),location.href).href}catch(e){image=g.image.trim()}}
+    out.push({name:name,description:typeof g.description==='string'?g.description.trim():'',category:cat,order:order,folder:folder,image:image});
+  });
+  return out;
+}
+function label(c){
+  if(st.labels[c])return st.labels[c];
+  return typeof c==='string'&&c?c.charAt(0).toUpperCase()+c.slice(1):'Games';
+}
+function hue(c){var h=0,s=String(c);for(var i=0;i<s.length;i++)h=s.charCodeAt(i)+((h<<5)-h);return HUES[Math.abs(h)%HUES.length]}
+function sortGames(a,b){
+  return(a.order===b.order?0:a.order<b.order?-1:1)||a.name.localeCompare(b.name,undefined,{sensitivity:'base'})||a.folder.localeCompare(b.folder);
+}
+function cats(){
+  var seen={};st.games.forEach(function(g){seen[g.category]=1});
+  return Object.keys(seen).sort(function(a,b){return(!isNaN(a)&&!isNaN(b))?Number(a)-Number(b):String(a).localeCompare(String(b))});
+}
+
+/* fallback art */
+function makeArt(g){
+  var ns='http://www.w3.org/2000/svg',s=document.createElementNS(ns,'svg'),h=hue(g.category);
+  s.setAttribute('viewBox','0 0 100 100');s.setAttribute('preserveAspectRatio','xMidYMid slice');
+  function add(t,a,txt){var n=document.createElementNS(ns,t);for(var k in a)n.setAttribute(k,a[k]);if(txt)n.textContent=txt;s.appendChild(n)}
+  add('rect',{width:100,height:100,fill:'#19241e'});
+  add('circle',{cx:78,cy:22,r:44,fill:h,'fill-opacity':.16});
+  add('text',{x:50,y:62,'text-anchor':'middle','font-size':30,fill:h,'font-family':'Russo One, Arial Black, sans-serif'},
+    g.name.split(/\s+/).filter(function(w){return/[a-z0-9]/i.test(w)}).slice(0,2).map(function(w){return/^\d+$/.test(w)?w:w[0].toUpperCase()}).join('')||'?');
+  return s;
+}
+function art(g){
+  var a=el('div','art');a.appendChild(makeArt(g));
+  if(g.image){var im=new Image();im.alt=g.name;im.loading='lazy';im.decoding='async';
+    im.onload=function(){im.classList.add('ok')};im.onerror=function(){im.remove()};im.src=g.image;a.appendChild(im)}
+  return a;
+}
+
+/* launch */
+async function launch(e,g){
+  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();
+  var href=g.folder+'/',ok=true;
+  progress(60);toast('Launching '+g.name+'…');
+  try{
+    var c=new AbortController(),t=setTimeout(function(){c.abort()},3500);
+    var r=await fetch(href,{method:'HEAD',signal:c.signal});clearTimeout(t);
+    if(r.status===404||r.status===410)ok=false;
+  }catch(err){}
+  if(ok){progress(100);setTimeout(function(){location.assign(href)},200)}
+  else{progress(0);toast('"'+g.name+'" is not available right now.',true)}
+}
+
+/* builders */
+function tile(g){
+  var b=el('button','tile');b.type='button';b.onclick=function(e){launch(e,g)};
+  b.appendChild(art(g));b.appendChild(el('b','',g.name));b.appendChild(el('span','',label(g.category)));
+  return b;
+}
+function feat(g){
+  var c=el('div','feat'),i=el('div','fi');c.onclick=function(e){launch(e,g)};
+  i.appendChild(el('span','tag',label(g.category)));i.appendChild(el('h3','',g.name));
+  if(g.description)i.appendChild(el('p','',g.description));
+  var b=el('button','btn');b.type='button';b.appendChild(icon('i-play'));b.appendChild(document.createTextNode('Play now'));i.appendChild(b);
+  c.appendChild(i);c.appendChild(art(g));return c;
+}
+function head(title,yellow,more,fn){
+  var d=el('div','sh'+(yellow?' y':'')),h=el('h2','',title);d.appendChild(h);
+  if(more){var b=el('button','',more);b.type='button';b.onclick=fn;d.appendChild(b)}
+  return d;
+}
+function quick(cls,icn,title,sub,fn){
+  var b=el('button','qt'+(cls?' '+cls:''));b.type='button';b.onclick=fn;
+  b.appendChild(icon(icn));b.appendChild(el('b','',title));b.appendChild(el('span','',sub));return b;
+}
+function gridOf(list){var g=el('div','grid');list.forEach(function(x){g.appendChild(tile(x))});return g}
+
+/* views */
+function homeView(box){
+  var gs=st.games.slice().sort(sortGames),rail=el('div','rail snap'),dots=el('div','dots');
+  var top=head('Featured');top.appendChild(dots);box.appendChild(top);
+  gs.slice(0,6).forEach(function(g){rail.appendChild(feat(g))});
+  box.appendChild(rail);
+  var n=rail.children.length;
+  if(n>1){
+    for(var i=0;i<n;i++)dots.appendChild(el('span'));
+    var sync=function(){var k=Math.round(rail.scrollLeft/(rail.children[0].offsetWidth+12));[].forEach.call(dots.children,function(d,x){d.classList.toggle('on',x===k)})};
+    rail.onscroll=sync;sync();
+  }
+  var q=el('div','quick');
+  q.appendChild(quick('','i-pad','Browse all',gs.length+' games',function(){go('games')}));
+  q.appendChild(quick('y','i-dice','Lucky pick','Play a random game',function(e){launch(e,gs[Math.floor(Math.random()*gs.length)])}));
+  box.appendChild(q);
+  cats().forEach(function(c,i){
+    var list=gs.filter(function(g){return String(g.category)===String(c)});
+    box.appendChild(head(label(c),i%2===1,'See all',function(){st.cat=String(c);go('games')}));
+    var r=el('div','rail');list.forEach(function(g){r.appendChild(tile(g))});box.appendChild(r);
+  });
+}
+function gamesView(box){
+  box.appendChild(el('h1','title','Games'));
+  var ch=el('div','chips'),all=[['all','All']].concat(cats().map(function(c){return[String(c),label(c)]}));
+  all.forEach(function(p){
+    var b=el('button','chip'+(st.cat===p[0]?' on':''),p[1]);b.type='button';
+    b.onclick=function(){st.cat=p[0];render()};ch.appendChild(b);
+  });
+  box.appendChild(ch);
+  var list=st.games.filter(function(g){return st.cat==='all'||String(g.category)===st.cat}).sort(sortGames);
+  box.appendChild(gridOf(list));
+}
+function searchView(box,q){
+  if(!q){
+    box.appendChild(el('h1','title','Search'));
+    box.appendChild(el('p','lead','Find a game by name or category.'));
+    var ch=el('div','chips');
+    cats().forEach(function(c){var b=el('button','chip',label(c));b.type='button';b.onclick=function(){setQuery(label(c))};ch.appendChild(b)});
+    box.appendChild(ch);return;
+  }
+  var tokens=q.split(/\s+/),hits=st.games.filter(function(g){
+    var hay=(g.name+' '+g.description+' '+label(g.category)).toLowerCase();
+    return tokens.every(function(t){return hay.indexOf(t)>-1});
+  }).sort(sortGames);
+  $('live').textContent=hits.length?hits.length+' games found':'No games found';
+  if(!hits.length){box.appendChild(el('div','empty','No games match your search.'));return}
+  box.appendChild(el('h1','title',hits.length+(hits.length===1?' result':' results')));
+  box.appendChild(gridOf(hits));
+}
+function render(){
+  var box=$('content'),q=st.q.trim().toLowerCase();
+  box.textContent='';$('live').textContent='';box.setAttribute('aria-busy','false');
+  var v=q?'search':st.view;
+  [].forEach.call(document.querySelectorAll('nav button'),function(b){b.classList.toggle('on',b.dataset.v===v)});
+  if(v==='home')homeView(box);else if(v==='games')gamesView(box);else searchView(box,q);
+}
+function setQuery(v){st.q=v;st.view='search';$('q').value=v;$('clr').classList.toggle('vis',!!v);render()}
+function go(view){
+  st.view=view;if(view!=='games')st.cat='all';
+  st.q='';$('q').value='';$('clr').classList.remove('vis');
+  render();window.scrollTo({top:0});
+}
+
+/* catalogue */
+async function loadGames(){
+  var box=$('content');warnings=[];box.textContent='';
+  var sk=el('div','grid');for(var i=0;i<6;i++)sk.appendChild(el('div','sk'));box.appendChild(sk);
+  var r=await getJSON('games.json');
+  if(r.error){
+    var off=!navigator.onLine||r.error==='network',e=el('div','empty');
+    e.appendChild(el('h2','',off?'You appear to be offline':'Game list unavailable'));
+    e.appendChild(el('p','',off?'Reconnect and try again.':'Could not retrieve games.json.'));
+    var b=el('button','btn','Try again');b.type='button';b.onclick=loadGames;e.appendChild(b);
+    box.textContent='';box.appendChild(e);return;
+  }
+  st.games=validateGames(r.data);
+  st.labels=Object.assign({},LABELS);
+  var custom=r.data&&r.data.categories;
+  if(custom&&typeof custom==='object')Object.keys(custom).forEach(function(k){if(typeof custom[k]==='string'&&custom[k].trim())st.labels[k]=custom[k].trim()});
+  var w=$('devwarn');
+  if(DEV&&warnings.length){
+    w.textContent='';var s=el('strong','','Development warnings ('+warnings.length+'):'),u=el('ul');
+    warnings.forEach(function(m){u.appendChild(el('li','',m))});w.appendChild(s);w.appendChild(u);w.hidden=false;
+  }else w.hidden=true;
+  $('cnt').textContent=st.games.length;
+  if(!st.games.length){box.textContent='';box.appendChild(el('div','empty','No games are public right now.'));return}
+  render();
+}
+
+/* maintenance */
+function parseMaintenance(d){
+  var cfg={on:false,message:'GameyFi is undergoing maintenance. Please come back soon.',end:null};
+  if(!d||typeof d!=='object')return cfg;
+  if(typeof d.maintenance==='string'&&d.maintenance.trim().toLowerCase()==='on')cfg.on=true;
+  if(typeof d.message==='string'&&d.message.trim())cfg.message=d.message.trim();
+  if(d.countdownEnabled===true){var t=Date.parse(typeof d.countdownEnd==='string'?d.countdownEnd.trim():'');if(isFinite(t)&&t>Date.now())cfg.end=t}
+  return cfg;
+}
+function pad(n){return n<10?'0'+n:''+n}
+function tick(end){
+  var ms=Math.max(0,end-Date.now()),s=Math.floor(ms/1000);
+  $('cdD').textContent=Math.floor(s/86400);$('cdH').textContent=pad(Math.floor(s%86400/3600));
+  $('cdM').textContent=pad(Math.floor(s%3600/60));$('cdS').textContent=pad(s%60);
+  if(ms===0){clearInterval(cdTimer);$('maintMsg').textContent='Scheduled time reached. Tap "Check again" below.'}
+}
+function showMaintenance(cfg){
+  $('app').hidden=true;$('maint').hidden=false;$('maintMsg').textContent=cfg.message;
+  clearInterval(cdTimer);$('cd').hidden=!cfg.end;
+  if(cfg.end){tick(cfg.end);cdTimer=setInterval(function(){tick(cfg.end)},1000)}
+}
+
+/* input + nav */
+[].forEach.call(document.querySelectorAll('nav button'),function(b){
+  b.onclick=function(){
+    var v=b.dataset.v;
+    if(v==='search'){if(!st.q){st.view='search';render()}window.scrollTo({top:0});$('q').focus()}
+    else go(v);
+  };
+});
+$('sform').onsubmit=function(e){e.preventDefault();$('q').blur()};
+$('q').oninput=function(e){st.q=e.target.value;if(st.q.trim())st.view=st.view==='home'||st.view==='games'?'search':st.view;$('clr').classList.toggle('vis',st.q.length>0);render()};
+$('clr').onclick=function(){$('q').value='';st.q='';$('clr').classList.remove('vis');render();$('q').focus()};
+document.addEventListener('keydown',function(e){
+  if((e.key==='/'||((e.metaKey||e.ctrlKey)&&e.key==='k'))&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$('q').focus()}
+  if(e.key==='Escape')$('q').blur();
+});
+
+/* install (PWA) */
+var standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;$('inst').hidden=false});
+window.addEventListener('appinstalled',function(){deferred=null;$('inst').hidden=true;toast('GameyFi installed.')});
+if(isIOS&&!standalone)$('inst').hidden=false;
+$('inst').onclick=async function(){
+  if(deferred){deferred.prompt();try{await deferred.userChoice}catch(err){}deferred=null;$('inst').hidden=true}
+  else if(isIOS){$('iosDlg').showModal?$('iosDlg').showModal():toast('Tap Share, then Add to Home Screen.')}
+};
+$('iosOk').onclick=$('iosNo').onclick=function(){$('iosDlg').close()};
+
+/* offline + service worker */
+function syncNet(){$('net').hidden=navigator.onLine}
+window.addEventListener('online',syncNet);window.addEventListener('offline',syncNet);syncNet();
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+  window.addEventListener('load',function(){navigator.serviceWorker.register('service-worker.js').catch(function(err){console.warn('[GameyFi] SW failed:',err)})});
+}
+
+/* boot */
+async function start(){
+  progress(25);
+  var mr=await getJSON('maintenance.json'),cfg=mr.error?{on:false}:parseMaintenance(mr.data);
+  progress(60);$('boot').classList.add('out');
+  if(cfg.on){showMaintenance(cfg);progress(100);return}
+  $('maint').hidden=true;$('app').hidden=false;
+  await loadGames();progress(100);
+}
+$('recheck').onclick=function(){$('boot').classList.remove('out');start()};
+start();
+})();
+</script>
+</body>
+</html>
