@@ -12,6 +12,6 @@
     { "name": "Carrom Pool", "description": "Flick the striker and pocket coins, with the red queen worth 50.", "category": 3, "order": 1, "folder": "carrom", "image": "https://images.sftcdn.net/images/t_app-icon-m/p/d22fae13-1bdf-4b4d-966b-8801b73ae2f8/2325440300/carrom-meta-board-disc-game-icon.webp", "visibility": "public" },
     { "name": "8-Ball Pool", "description": "Pocket your solids or stripes, then sink the 8-ball last.", "category": 3, "order": 2, "folder": "8-ball-pool", "image": "https://cdn.jim-nielsen.com/.netlify/images?url=/icongallery/ios/8-ball-pool-2021-08-05/1024.png&w=1024", "visibility": "public" },
     { "name": "Chess Board", "description": "Play classic chess, challenge opponents, master smart strategies, and become a chess champion!", "category": 1, "order": 2, "folder": "chess", "image": "https://i.ibb.co/WvTvcWyX/favicon-ludo-pawn.png", "visibility": "public" },
-    { "name": "Byte Dash", "description": "New Experience of Chrome Dino Game.", "category": 4, "order": 1, "folder": "byte-dash", "image": "https://i.ibb.co/qMdn26jt/1797952883703.png", "visibility": "public" },
+    { "name": "Byte Dash", "description": "New Experience of Chrome Dino Game.", "category": 4, "order": 1, "folder": "byte-dash", "image": "https://i.ibb.co/qMdn26jt/1797952883703.png", "visibility": "public" }
   ]
 }
