@@ -3,14 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>GameyFi | Free Online Browser Games (Ludo, Carrom, 8-Ball Pool)</title>
-<meta name="description" content="GameyFi is a free collection of instant browser games: Ludo, Bead 16, Tic Tac Toe, Carrom and 8-Ball Pool. Play free with no download on phone, tablet, or PC.">
-<meta name="keywords" content="GameyFi, free browser games, online board games, Ludo online, Bead 16, Sholo Guti, Tic Tac Toe, Carrom online, 8-Ball Pool, instant HTML5 games">
-<meta name="author" content="GameyFi">
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-<meta name="googlebot" content="index, follow">
+<title>GameyFi | Free Games</title>
+<meta name="description" content="GameyFi is a free collection of browser games: Ludo, Bead 16, Tic Tac Toe, Carrom and 8-Ball Pool. Play on your phone, tablet or computer.">
 <meta name="theme-color" content="#0b110e">
-<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="GameyFi">
@@ -18,65 +13,15 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="manifest" href="manifest.json">
-
-<!-- Open Graph / Facebook / WhatsApp -->
 <meta property="og:type" content="website">
-<meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="GameyFi">
-<meta property="og:title" content="GameyFi | Free Browser Board Games & Table Sports">
-<meta property="og:description" content="Play Ludo, Bead 16, Tic Tac Toe, Carrom and 8-Ball Pool free in your browser. No download required.">
+<meta property="og:title" content="GameyFi | Free Browser Board Games and Table Sports">
+<meta property="og:description" content="Play Ludo, Bead 16, Tic Tac Toe, Carrom and 8-Ball Pool free in your browser.">
 <meta property="og:url" content="https://gameyfi.vercel.app/">
 <meta property="og:image" content="https://gameyfi.vercel.app/icons/icon-512.png">
-<meta property="og:image:width" content="512">
-<meta property="og:image:height" content="512">
-<meta property="og:image:alt" content="GameyFi - Free Browser Games">
-
-<!-- Twitter / X -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="GameyFi | Free Browser Board Games & Table Sports">
-<meta name="twitter:description" content="Play Ludo, Bead 16, Tic Tac Toe, Carrom and 8-Ball Pool free in your browser. No download required.">
-<meta name="twitter:url" content="https://gameyfi.vercel.app/">
-<meta name="twitter:image" content="https://gameyfi.vercel.app/icons/icon-512.png">
-
+<meta name="twitter:title" content="GameyFi | Free Browser Board Games and Table Sports">
 <meta name="color-scheme" content="dark">
-
-<!-- Structured Data (JSON-LD SEO) -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": "https://gameyfi.vercel.app/#website",
-      "url": "https://gameyfi.vercel.app/",
-      "name": "GameyFi",
-      "description": "Free collection of instant browser games including Ludo, Bead 16, Tic Tac Toe, Carrom, and 8-Ball Pool.",
-      "inLanguage": "en",
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": {
-          "@type": "EntryPoint",
-          "urlTemplate": "https://gameyfi.vercel.app/?q={search_term_string}"
-        },
-        "query-input": "required name=search_term_string"
-      }
-    },
-    {
-      "@type": "CollectionPage",
-      "@id": "https://gameyfi.vercel.app/#webpage",
-      "url": "https://gameyfi.vercel.app/",
-      "name": "GameyFi | Free Online Browser Games",
-      "isPartOf": { "@id": "https://gameyfi.vercel.app/#website" },
-      "about": {
-        "@type": "Thing",
-        "name": "Free Browser Games"
-      },
-      "description": "Play classic board games and table sports like Ludo, Bead 16, Tic Tac Toe, Carrom, and 8-Ball Pool directly in your web browser."
-    }
-  ]
-}
-</script>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Russo+One&display=swap" rel="stylesheet">
@@ -124,7 +69,6 @@ html {
   color: var(--text);
   font-family: var(--font);
   scroll-behavior: smooth;
-  scroll-padding-top: 84px;
   height: 100%;
 }
 body {
@@ -164,7 +108,7 @@ input { font: inherit; user-select: text; -webkit-user-select: text; }
 }
 
 /* ===================== PROGRESS BAR ===================== */
-#pb-wrap { position: fixed; top: 0; left: 0; width: 100%; height: 3px; z-index: 99999; pointer-events: none; }
+#pb-wrap { position: fixed; top: 0; left: 0; width: 100%; height: 3px; z-index: 99999; }
 #pb {
   width: 0%; height: 100%;
   background: linear-gradient(90deg, var(--green), var(--gold), var(--green));
@@ -232,8 +176,8 @@ input { font: inherit; user-select: text; -webkit-user-select: text; }
   background: var(--surface2);
 }
 .boot-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.boot-card p { font-family: var(--font-d); font-weight: 400; font-size: 1.8rem; letter-spacing: .03em; text-transform: uppercase; }
-.boot-card p span { color: var(--green); }
+.boot-card h1 { font-family: var(--font-d); font-weight: 400; font-size: 1.8rem; letter-spacing: .03em; text-transform: uppercase; }
+.boot-card h1 span { color: var(--green); }
 
 /* ===================== MAINTENANCE ===================== */
 #maint {
@@ -337,7 +281,8 @@ input { font: inherit; user-select: text; -webkit-user-select: text; }
 .sec-head.first { margin-top: 6px; }
 .sec-title { font-family: var(--font-d); font-weight: 400; font-size: 1.15rem; letter-spacing: .02em; text-transform: uppercase; color: var(--text); }
 .sec-title.gold { color: var(--gold); }
-.see-all { font-weight: 600; font-size: .95rem; padding: 6px 2px; color: var(--text); }
+.sec-title { min-width: 0; }
+.see-all { white-space: nowrap; flex-shrink: 0; font-weight: 600; font-size: .95rem; padding: 6px 2px; color: var(--text); }
 .see-all.gold { color: var(--gold); }
 .see-all:hover { text-decoration: underline; }
 
@@ -481,21 +426,21 @@ input { font: inherit; user-select: text; -webkit-user-select: text; }
 
 /* ===================== TOAST & OFFLINE ===================== */
 #toast {
-  position: fixed; left: 50%; bottom: calc(var(--nav-space) + 6px); transform: translateX(-50%);
-  background: var(--surface2); border: 2px solid var(--border-hi); border-radius: 999px;
+  width: max-content; position: fixed; left: 50%; bottom: calc(var(--nav-space) + 6px); transform: translateX(-50%);
+  background: var(--surface2); border: 2px solid var(--border-hi); border-radius: 22px;
   padding: 11px 20px 11px 16px; font-size: .88rem; font-weight: 600; color: var(--text);
   max-width: calc(100% - 32px); z-index: 99998; pointer-events: none;
   display: none; align-items: center; gap: 10px;
   box-shadow: 0 5px 0 #000, 0 14px 30px rgba(0,0,0,.6);
 }
-#toast-txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#toast-txt { min-width: 0; overflow-wrap: anywhere; }
 .tdot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); flex-shrink: 0; }
 #toast.show { display: flex; animation: toastIn .25s both; }
 #toast.hiding { animation: toastOut .25s both; }
 #toast.error { border-color: rgba(255,93,93,.5); }
 #toast.error .tdot { background: var(--error); box-shadow: 0 0 8px var(--error); }
 #net {
-  position: fixed; left: 50%; bottom: calc(var(--nav-space) + 62px); transform: translateX(-50%);
+  width: max-content; position: fixed; left: 50%; bottom: calc(var(--nav-space) + 62px); transform: translateX(-50%);
   background: rgba(255,93,93,.15); border: 1px solid rgba(255,93,93,.4);
   color: var(--error); padding: 8px 18px; border-radius: 999px; font-size: .78rem;
   font-weight: 700; z-index: 2500; backdrop-filter: blur(10px); text-align: center; max-width: calc(100% - 32px);
@@ -523,6 +468,7 @@ dialog#iosDlg  { width: min(calc(100% - 32px), 400px); }
 .dlg-brand i { font-style: normal; color: var(--green); }
 .d-row { display: flex; gap: 16px; align-items: center; }
 .d-icon { width: 112px; height: 112px; flex-shrink: 0; border-radius: 26px; border: 3px solid var(--gold); box-shadow: 0 8px 20px rgba(0,0,0,.6); }
+@media (max-width: 380px) { .d-icon { width: 88px; height: 88px; border-radius: 20px; } }
 .d-info { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 .d-info h2 { font-family: var(--font-d); font-weight: 400; font-size: 1.55rem; line-height: 1.1; overflow-wrap: anywhere; }
 .d-meta { display: flex; align-items: center; gap: 6px; color: var(--gold); font-weight: 600; font-size: 1rem; }
@@ -550,7 +496,7 @@ dialog#iosDlg  { width: min(calc(100% - 32px), 400px); }
 <body>
 
 <!-- Progress Bar -->
-<div id="pb-wrap" aria-hidden="true"><div id="pb"></div></div>
+<div id="pb-wrap"><div id="pb"></div></div>
 
 <!-- Global SVGs -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -576,22 +522,22 @@ dialog#iosDlg  { width: min(calc(100% - 32px), 400px); }
 <!-- Boot Screen -->
 <div id="boot" role="status" aria-label="Loading">
   <div class="boot-card">
-    <div class="boot-logo"><img src="favicon.png" alt="GameyFi logo"></div>
-    <p>Gamey<span>Fi</span></p>
+    <div class="boot-logo"><img src="favicon.png" alt="GameyFi"></div>
+    <h1>Gamey<span>Fi</span></h1>
   </div>
 </div>
 
 <noscript>
-  <div style="text-align:center; padding:40px 20px; max-width:600px; margin:0 auto;">
-    <h1>GameyFi — Free Online Browser Games</h1>
-    <p style="color:#a5b0aa; margin-top:8px;">Play Ludo, Bead 16, Tic Tac Toe, Carrom, and 8-Ball Pool free in your browser. Please enable JavaScript to load and play the games.</p>
+  <div style="text-align:center; padding:40px 20px;">
+    <h2>JavaScript is required</h2>
+    <p style="color:#a5b0aa; margin-top:8px;">Enable JavaScript to list and open games.</p>
   </div>
 </noscript>
 
 <!-- Maintenance Screen -->
 <section id="maint" hidden>
   <div class="maint-card">
-    <img src="icons/icon-192.png" alt="GameyFi">
+    <img src="icons/icon-192.png" alt="">
     <h1>Under Maintenance</h1>
     <p id="maintMsg">GameyFi is undergoing scheduled maintenance. Please check back soon.</p>
     <div id="cd" role="timer" aria-label="Maintenance countdown" hidden>
@@ -610,7 +556,7 @@ dialog#iosDlg  { width: min(calc(100% - 32px), 400px); }
   <header class="appbar">
     <div class="appbar-in">
       <a class="brand" id="brandLink" href="./" aria-label="GameyFi home">
-        <span class="brand-logo"><img src="favicon.png" alt="GameyFi"></span>
+        <span class="brand-logo"><img src="favicon.png" alt=""></span>
         <span class="brand-name">Gamey<i>Fi</i></span>
       </a>
       <div class="stat-pill" id="statPill" hidden title="Games available">
@@ -624,7 +570,7 @@ dialog#iosDlg  { width: min(calc(100% - 32px), 400px); }
   </header>
 
   <main class="wrap">
-    <h1 class="sr">GameyFi: Free Online Browser Games — Ludo, Bead 16, Tic Tac Toe, Carrom &amp; 8-Ball Pool</h1>
+    <h1 class="sr">GameyFi: free browser games</h1>
 
     <div class="page-head" id="pageHead" hidden>
       <h2>Games</h2>
@@ -745,7 +691,6 @@ var $ = function(id) { return document.getElementById(id); };
 var state = { games: [], labels: {}, query: '', view: 'home', cat: 'all' };
 var warnings = [];
 var cdTimer = null;
-var bootTimer = null;
 var toastTimer = null;
 var launching = false;
 var current = null;
@@ -793,8 +738,7 @@ function showToast(msg, isErr) {
 async function getJSON(url) {
   var c = new AbortController(), t = setTimeout(function() { c.abort(); }, TIMEOUT);
   try {
-    var sep = url.indexOf('?') === -1 ? '?' : '&';
-    var r = await fetch(url + sep + '_t=' + Date.now(), { cache: 'no-cache', signal: c.signal });
+    var r = await fetch(url + '?_t=' + Date.now(), { cache: 'no-cache', signal: c.signal });
     if (!r.ok) return { error: r.status === 404 ? 'missing' : 'http' };
     try { return { data: await r.json() }; } catch(e) { return { error: 'invalid' }; }
   } catch(e) {
@@ -820,6 +764,7 @@ function validateGames(raw) {
     var folder = typeof g.folder === 'string' ? g.folder.trim().replace(/\/+$/, '') : '';
     if (!FOLDER_RE.test(folder)) { warn(tag + ': invalid folder "' + g.folder + '", skipped.'); return; }
 
+    // Support all category formats (numeric IDs or raw category strings)
     var cat = g.category;
     if (cat === null || cat === undefined || cat === '') {
       cat = 0;
@@ -854,6 +799,7 @@ function validateGames(raw) {
   return { games: out, total: list.length };
 }
 
+/* Category label, hue & icon mapper */
 function labelFor(cat) {
   if (state.labels[cat]) return state.labels[cat];
   if (typeof cat === 'string' && cat.length > 0) {
@@ -903,7 +849,6 @@ function getCats() {
 function makeArt(g) {
   var ns = 'http://www.w3.org/2000/svg', s = document.createElementNS(ns, 'svg');
   s.setAttribute('viewBox', '0 0 100 100'); s.setAttribute('preserveAspectRatio', 'xMidYMid slice');
-  s.setAttribute('aria-hidden', 'true');
   var hue = hueFor(g.category);
   var bg = document.createElementNS(ns, 'rect');
   bg.setAttribute('width', '100'); bg.setAttribute('height', '100'); bg.setAttribute('fill', '#0f1914');
@@ -930,7 +875,7 @@ function fillIcon(box, g, eager) {
   box.appendChild(makeArt(g));
   if (g.image) {
     var img = new Image();
-    img.alt = g.name;
+    img.alt = '';
     img.loading = eager ? 'eager' : 'lazy';
     img.decoding = 'async';
     img.onload = function() { img.classList.add('ok'); };
@@ -943,7 +888,7 @@ function fillIcon(box, g, eager) {
 /* ---------- Launch & Share ---------- */
 async function launchGame(g) {
   if (launching) return;
-  if (dlg && dlg.open) dlg.close();
+  if (dlg.open) dlg.close();
   launching = true;
   var href = g.folder + '/';
   setProgress(60);
@@ -965,7 +910,14 @@ async function launchGame(g) {
     showToast('"' + g.name + '" is not available right now.', true);
   }
 }
-window.addEventListener('pageshow', function() { launching = false; });
+window.addEventListener('pageshow', function(e) {
+  launching = false;
+  if (e.persisted) {
+    clearTimeout(toastTimer);
+    $('toast').className = '';
+    setProgress(0);
+  }
+});
 
 async function shareLink(title, text, url) {
   if (navigator.share) {
@@ -1000,13 +952,7 @@ function createCard(g) {
 function createSlide(g) {
   var li = document.createElement('li');
   var card = el('div', 'slide-card');
-  card.setAttribute('role', 'button');
-  card.setAttribute('tabindex', '0');
-  card.setAttribute('aria-label', 'Play ' + g.name);
   card.onclick = function() { launchGame(g); };
-  card.onkeydown = function(e) {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); launchGame(g); }
-  };
 
   var info = el('div', 'slide-info');
   info.appendChild(el('span', 'badge', labelFor(g.category)));
@@ -1015,7 +961,6 @@ function createSlide(g) {
   btn.type = 'button';
   btn.setAttribute('aria-label', 'Play ' + g.name);
   btn.innerHTML = svgUse('i-play', 14) + 'Play Now';
-  btn.onclick = function(e) { e.stopPropagation(); launchGame(g); };
   info.appendChild(btn);
   card.appendChild(info);
 
@@ -1037,13 +982,14 @@ function emptyState(title, text) {
 
 /* ---------- Detail Sheet ---------- */
 function openDetail(g) {
-  if (!dlg || typeof dlg.showModal !== 'function') { launchGame(g); return; }
+  if (typeof dlg.showModal !== 'function') { launchGame(g); return; }
   current = g;
   fillIcon($('dIcon'), g, true);
   $('dName').textContent = g.name;
   $('dMeta').innerHTML = svgUse(catIcon(g.category)) + '<span>' + esc(labelFor(g.category)) + ' · Free</span>';
   $('dDesc').textContent = g.description || 'Play it free in your browser.';
   dlg.showModal();
+  dlg.querySelector('.sheet').scrollTop = 0;
 }
 
 /* ---------- Dots Carousel Sync ---------- */
@@ -1053,7 +999,9 @@ function syncDots() {
   r.onscroll = null;
   var max = r.scrollWidth - r.clientWidth;
   if (r.children.length < 2 || max < 8) return;
-  var pages = Math.min(r.children.length, Math.ceil(r.scrollWidth / r.clientWidth));
+  var step = r.children[1].offsetLeft - r.children[0].offsetLeft;
+  var perView = Math.max(1, Math.round(r.clientWidth / step));
+  var pages = Math.ceil(r.children.length / perView);
   if (pages < 2) return;
   for (var i = 0; i < pages; i++) d.appendChild(document.createElement('span'));
   var sync = function() {
@@ -1091,6 +1039,11 @@ function renderChips(cats) {
     b.classList.toggle('on', on);
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
+  var sel = c.querySelector('.chip.on');
+  if (sel) {
+    var cr = c.getBoundingClientRect(), br = sel.getBoundingClientRect();
+    if (br.left < cr.left || br.right > cr.right) c.scrollLeft += br.left - cr.left - (cr.width - br.width) / 2;
+  }
 }
 
 function renderHome() {
@@ -1159,7 +1112,8 @@ function render() {
   var home = view === 'home';
 
   $('heroSection').hidden = !home;
-  $('pageHead').hidden = home;
+  // searching from Home keeps the search box where it is
+  $('pageHead').hidden = state.view === 'home';
   $('bnHome').classList.toggle('on', home);
   $('bnGames').classList.toggle('on', !home);
   if (home) { $('bnHome').setAttribute('aria-current', 'page'); $('bnGames').removeAttribute('aria-current'); }
@@ -1258,15 +1212,7 @@ async function loadGames() {
   $('gameCount').textContent = state.games.length;
   $('statPill').setAttribute('title', state.games.length + ' games available');
   $('statPill').hidden = false;
-
-  var urlQ = new URLSearchParams(location.search).get('q');
-  if (urlQ && urlQ.trim()) {
-    state.view = 'games'; state.cat = 'all';
-    setQuery(urlQ.trim());
-  } else {
-    state.view = 'home'; state.cat = 'all';
-    setQuery('');
-  }
+  state.view = 'home'; state.cat = 'all';
   render();
   box.setAttribute('aria-busy', 'false');
 }
@@ -1303,7 +1249,7 @@ function showMaintenance(cfg) {
   $('app').hidden = true;
   $('maint').hidden = false;
   $('maintMsg').textContent = cfg.message;
-  if (cdTimer) clearInterval(cdTimer);
+  clearInterval(cdTimer);
   $('cd').hidden = !cfg.end;
   if (cfg.end) {
     tick(cfg.end);
@@ -1349,18 +1295,16 @@ dlg.addEventListener('click', function(e) { if (e.target === dlg) dlg.close(); }
 
 /* Keyboard shortcuts: "/" or Cmd/Ctrl + K focuses search */
 document.addEventListener('keydown', function(e) {
-  var tag = document.activeElement ? document.activeElement.tagName : '';
-  if ((e.key === '/' || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) && !/INPUT|TEXTAREA/.test(tag)) {
+  if ((e.key === '/' || ((e.metaKey || e.ctrlKey) && e.key === 'k')) && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) {
     e.preventDefault();
     $('q').focus();
-  } else if (e.key === 'Escape' && document.activeElement === $('q')) {
-    $('q').blur();
   }
+  if (e.key === 'Escape') $('q').blur();
 });
 
 /* ---------- Install Flow (PWA) ---------- */
 var deferred = null;
-var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
+var standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
 var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
 window.addEventListener('beforeinstallprompt', function(e) {
@@ -1382,9 +1326,7 @@ $('installBtn').addEventListener('click', async function() {
     deferred = null;
     $('installBtn').hidden = true;
   } else if (isIOS) {
-    var iosDlg = $('iosDlg');
-    if (iosDlg && typeof iosDlg.showModal === 'function') iosDlg.showModal();
-    else showToast('Tap Share, then Add to Home Screen.');
+    $('iosDlg').showModal ? $('iosDlg').showModal() : showToast('Tap Share, then Add to Home Screen.');
   }
 });
 $('iosOk').addEventListener('click', function() { $('iosDlg').close(); });
@@ -1406,15 +1348,13 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 
 /* ---------- Boot Flow ---------- */
 async function start() {
-  if (cdTimer) { clearInterval(cdTimer); cdTimer = null; }
-  if (bootTimer) { clearTimeout(bootTimer); bootTimer = null; }
   setProgress(25);
   var mr = await getJSON('maintenance.json');
   var cfg = mr.error ? { on: false } : parseMaintenance(mr.data);
 
   setProgress(60);
   $('boot').classList.add('out');
-  bootTimer = setTimeout(function() { $('boot').hidden = true; }, 400);
+  setTimeout(function() { $('boot').hidden = true; }, 400);
 
   if (cfg.on) {
     showMaintenance(cfg);
